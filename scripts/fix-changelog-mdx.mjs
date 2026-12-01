@@ -45,6 +45,8 @@ function fixChangelog(text) {
   out = out.replace(/ZZQ9400ZJC\s*/g, '')
   out = out.replace(/^(\s*)Numéro de pièce\s+(<Frame>)/gm, '$1$2')
   out = out.replace(/(<Update[^>]*>)\s*(<Frame>)/g, '$1\n\n  $2')
+  // Inline prose on the same line as <Update> breaks Mintlify MDX parsing.
+  out = out.replace(/(<Update[^>]*>)([^\s\n<][^\n]*)/g, '$1\n\n  $2')
 
   return out
 }
