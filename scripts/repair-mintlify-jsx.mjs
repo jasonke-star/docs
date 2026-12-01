@@ -17,6 +17,36 @@ const LOCALES = ['zh-Hans', 'zh-Hant', 'de-DE', 'fr-FR', 'es-MX', 'ja-JP', 'ko-K
 /** @type {Array<[RegExp, string]>} */
 const REPLACEMENTS = [
   [/MODELL:\s*/gi, ''],
+  [/MODELO:\s*/gi, ''],
+  [/ZZQ9400ZJC\s*/g, ''],
+  [/Numéro de pièce\s+/gi, ''],
+  [/<\s*Consejo\s*>/gi, '<Tip>'],
+  [/<\s*Astuce\s*>/gi, '<Tip>'],
+  [/<\s*\/\s*Sugerencia\s*>/gi, '</Tip>'],
+  [/<\s*\/\s*Astuce\s*>/gi, '</Tip>'],
+  [/<\s*Advertencia\s*>/gi, '<Warning>'],
+  [/<\s*Avertissement\s*>/gi, '<Warning>'],
+  [/<\s*\/\s*Advertencia\s*>/gi, '</Warning>'],
+  [/<\s*\/\s*Avertissement\s*>/gi, '</Warning>'],
+  [/<\s*Información\s*>/gi, '<Info>'],
+  [/<\s*Infos\s*>/gi, '<Info>'],
+  [/<\s*\/\s*Información\s*>/gi, '</Info>'],
+  [/<\s*\/\s*Infos\s*>/gi, '</Info>'],
+  [/<\s*Pasos\s*>/gi, '<Steps>'],
+  [/<\s*\/\s*Pasos\s*>/gi, '</Steps>'],
+  [/<\s*\/\s*Paso\s*>/gi, '</Step>'],
+  [/<\s*Paso\b/gi, '<Step'],
+  [/<\s*Título del paso\s*=/gi, '<Step title='],
+  [/<\s*Step\s+title\s*=/gi, '<Step title='],
+  [/<\s*\/\s*Paso\s*>/gi, '</Step>'],
+  [/<Groupe d'accordéons>/gi, '<AccordionGroup>'],
+  [/<Groupe d'accord>/gi, '<AccordionGroup>'],
+  [/<\s*\/\s*Groupe d'accordéons\s*>/gi, '</AccordionGroup>'],
+  [/<\s*\/\s*Groupe d'accord\s*>/gi, '</AccordionGroup>'],
+  [/<\s*\/\s*Groupe de cartes\s*>/gi, '</CardGroup>'],
+  [/<\s*\/\s*Grupo de tarjetas\s*>/gi, '</CardGroup>'],
+  [/<\s*\/\s*Accordéon\s*>/gi, '</Accordion>'],
+  [/<\s*Accordéon\b/gi, '<Accordion'],
   [/⟦FOLGENDERMAßEN⟧/g, '<Steps>'],
   [/⟦\/SCHRITT⟧/g, '</Step>'],
   [/<Folgendermaßen>/gi, '<Steps>'],
@@ -101,6 +131,8 @@ function repair(text) {
   for (const [re, rep] of REPLACEMENTS) {
     out = typeof rep === 'string' ? out.replace(re, rep) : out.replace(re, rep)
   }
+  out = out.replace(/(<Update[^>]*>)\s*(<Frame>)/g, '$1\n\n  $2')
+  out = out.replace(/(<Update[^>]*>)\s+([A-Za-zÀ-ÿ])/g, '$1\n\n  $2')
   out = out.replace(/\*\s+\*([^*\n]+?)\*\s+\*/g, '**$1**')
   out = out.replace(/\*\s+\*([^*\n]+?)\*\*/g, '**$1**')
   out = out.replace(/<\/Update>(?!\n)/g, '</Update>\n')

@@ -41,6 +41,11 @@ function fixChangelog(text) {
   out = out.replace(/(\n\s+<img[\s\S]*?\n)(\s+)\/>/g, '$1$2  />\n')
   out = out.replace(/(\n\s+<img[\s\S]*?\n)(\s+)\|\>/g, '$1$2  />\n')
 
+  out = out.replace(/MODELO:\s*/gi, '')
+  out = out.replace(/ZZQ9400ZJC\s*/g, '')
+  out = out.replace(/^(\s*)Numéro de pièce\s+(<Frame>)/gm, '$1$2')
+  out = out.replace(/(<Update[^>]*>)\s*(<Frame>)/g, '$1\n\n  $2')
+
   return out
 }
 
