@@ -41,12 +41,17 @@ function fixChangelog(text) {
   out = out.replace(/(\n\s+<img[\s\S]*?\n)(\s+)\/>/g, '$1$2  />\n')
   out = out.replace(/(\n\s+<img[\s\S]*?\n)(\s+)\|\>/g, '$1$2  />\n')
 
+  out = out.replace(/<!-{2,}/g, '')
   out = out.replace(/MODELO:\s*/gi, '')
   out = out.replace(/ZZQ9400ZJC\s*/g, '')
   out = out.replace(/^(\s*)Numéro de pièce\s+(<Frame>)/gm, '$1$2')
   out = out.replace(/(<Update[^>]*>)\s*(<Frame>)/g, '$1\n\n  $2')
-  // Inline prose on the same line as <Update> breaks Mintlify MDX parsing.
-  out = out.replace(/(<Update[^>]*>)([^\s\n<][^\n]*)/g, '$1\n\n  $2')
+  // Inline content on the same line as <Update> breaks Mintlify MDX parsing.
+  out = out.replace(/(<Update[^>]*>)([^\n]*)/g, (match, open, rest) => {
+    const body = rest.replace(/<!-{2,}/g, '').trim()
+    if (!body) return `${open}\n`
+    return `${open}\n\n  ${body}\n`
+  })
 
   return out
 }
