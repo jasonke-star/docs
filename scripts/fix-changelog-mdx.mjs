@@ -21,6 +21,7 @@ function fixChangelog(text) {
   out = out.replace(/changelog#\s+(\d{4}-\d{2}-\d{2})/g, 'changelog#$1')
 
   out = out.replace(/([.!?…·])([ \t]*)(<\/Update>)/g, '$1\n$3')
+  out = out.replace(/([^\n>])<\/Update>/g, '$1\n</Update>')
 
   out = out.replace(/^(\s{2})\|(\s*---)/gm, '|$2')
   out = out.replace(/^(\s{2})\|(\s*\*\*)/gm, '|$2')
