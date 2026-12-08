@@ -3,6 +3,34 @@ title: 更新日志
 description: 查看 PartGenie 的最新功能更新和版本发布信息
 ---
 
+<Update label="2026-12-08" tags={["KiCad", "Plugin", "Workspace", "Sourcing"]} description="KiCad 插件—一键将原理图与 PCB 同步到 Workspace">
+  <Frame>
+    <img
+      alt="KiCad 中的 PartGenie 面板：StickHub 项目已同步 BOM，同步按钮在 Search 与 Work 旁"
+      src="/images/kicad-plugin-sync-project.png"
+    />
+  </Frame>
+
+  <Frame>
+    <img
+      alt="PartGenie 工作区 Design：已同步的 StickHub 原理图，含 System Design、Schematic、PCB 视图"
+      src="/images/kicad-workspace-design-schematic.png"
+    />
+  </Frame>
+
+  **KiCad 插件现在同步整个工程，而不只是 BOM。**在 KiCad 里打开 PartGenie 面板，一键把当前 **原理图** 和 **PCB** 同步到 PartGenie **Workspace**。面板会记录 **同步状态**（例如 **Synced BOM**、行数、最近一次成功同步），不用靠记忆确认有没有传上去。
+
+  在网页 **Projects → Design** 打开同一项目。**System Design**、**Schematic**、**PCB** 是同一套文件上的视图——点位号打开器件面板，然后在项目里继续：
+
+  - **Sourcing** — BOM 健康度、实时库存，以及项目顶栏的 **Request quote**
+  - **DFM** — 同步设计上的 Findings，与 Library、Releases 并列
+  - **Work** — 在插件输入框里分析已挂载的 BOM 或设计，或在浏览器里接着做
+
+  插件里的 **Open in browser** 会跳到该工作区。改完板子后再同步一次，状态会更新为新快照。
+
+  在 [app.partgenie.ai](https://app.partgenie.ai) → **Settings → Integrations → KiCad** 安装或更新。指南：[KiCad 插件](/zh-Hans/kicad-plugin)。
+</Update>
+
 <Update label="2026-12-03" tags={["Search", "Design", "Hardware", "AI"]} description="Search 内 AI 硬件可行性评估——产品构想、可穿戴，以及与团队讨论项目">
 
   <Frame>

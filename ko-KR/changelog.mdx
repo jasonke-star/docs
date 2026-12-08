@@ -3,6 +3,34 @@ title: "체인지로그"
 description: "PartGenie 의 최신 기능 업데이트 및 버전 릴리스 정보 보기"
 ---
 
+<Update label="2026-12-08" tags={["KiCad", "Plugin", "Workspace", "Sourcing"]} description="KiCad plugin—one-click sync of schematic and PCB into the workspace">
+  <Frame>
+    <img
+      alt="PartGenie panel in KiCad: Project StickHub with Synced BOM status and the sync control beside Search and Work"
+      src="/images/kicad-plugin-sync-project.png"
+    />
+  </Frame>
+
+  <Frame>
+    <img
+      alt="PartGenie workspace Design tab showing the synced StickHub schematic with System Design, Schematic, and PCB views"
+      src="/images/kicad-workspace-design-schematic.png"
+    />
+  </Frame>
+
+  **The KiCad plugin now syncs the whole project—not only the BOM.** From the PartGenie panel inside KiCad, one click sends the open **schematic** and **PCB** into your PartGenie **workspace**. The panel keeps a **sync status** (for example **Synced BOM**, line counts, and the last successful sync) so you can see what landed without guessing.
+
+  Open the same project on the web under **Projects → Design**. **System Design**, **Schematic**, and **PCB** are tabs on one file set—click a designator to open the part dock, then stay in the project for:
+
+  - **Sourcing** — BOM health, live stock, and **Request quote** from the project header
+  - **DFM** — findings on the synced design, next to Library and Releases
+  - **Work** — analyze the attached BOM or design in the plugin composer, or continue in the browser
+
+  **Open in browser** jumps from KiCad to that workspace. Sync again after you edit the board; the status updates with the new snapshot.
+
+  Install or update from [app.partgenie.ai](https://app.partgenie.ai) → **Settings → Integrations → KiCad**. Guide: [KiCad plugin](/ko-KR/kicad-plugin).
+</Update>
+
 <Update label="2026-12-03" tags={["Search", "Design", "Hardware", "AI"]} description="AI hardware feasibility in Search—product ideas, wearables, and discuss projects with us">
 
   <Frame>
