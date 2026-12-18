@@ -3,6 +3,30 @@ title: "체인지로그"
 description: "PartGenie 의 최신 기능 업데이트 및 버전 릴리스 정보 보기"
 ---
 
+<Update label="2026-12-18" tags={["MCP", "Integrations", "Sourcing", "BOM"]} description="PartGenie MCP—connect Claude, Cursor, Codex, and ChatGPT to sourcing and projects">
+  <Frame>
+    <img
+      alt="PartGenie and MCP logos for connecting an AI assistant to hardware sourcing"
+      src="/images/partgenie-mcp.png"
+    />
+  </Frame>
+
+  **PartGenie MCP** is live. Connect the assistant you already use—**Claude**, **Claude Code**, **Codex**, **Cursor**, or **ChatGPT**—and keep hardware work in that chat: source parts, compare stock and price, check BOM risk, explore open hardware, trace signals, and request manufacturing quotes.
+
+  Add a custom connector named **PartGenie**. Paste `https://api.partgenie.ai/mcp` and choose **OAuth**. In Claude that is **Settings → Connectors**. Manage the link later from [app.partgenie.ai](https://app.partgenie.ai) → **Settings → Integrations**. Setup and example prompts: [partgenie.ai/connect](https://www.partgenie.ai/connect).
+
+  One thread can run the whole path:
+
+  - **Discover and understand** — find an open design, then ask how a part connects and how the circuit behaves
+  - **Remix and sync** — fork a public project into your workspace, or sync a local KiCad diff as one revision (auto-sync starts **off**)
+  - **Source and analyze** — compare MPNs, stock, MOQ, and price breaks; flag missing data, shortages, and end-of-life lines on a BOM
+  - **Quote, order, and pay** — prepare a PCBA quote from an approved release, review the official quote, and open Stripe checkout only after you confirm
+
+  Sign-in is where you choose access. Analysis uses membership credits. Releases, quote requests, and orders each need a separate confirmation. Card details stay on **Stripe**.
+
+  Guide: [Integrations](/ko-KR/integrations) · [BOM management](/ko-KR/bom-management) · [KiCad plugin](/ko-KR/kicad-plugin).
+</Update>
+
 <Update label="2026-12-08" tags={["KiCad", "Plugin", "Workspace", "Sourcing"]} description="KiCad plugin—one-click sync of schematic and PCB into the workspace">
   <Frame>
     <img

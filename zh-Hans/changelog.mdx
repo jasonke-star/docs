@@ -3,6 +3,30 @@ title: 更新日志
 description: 查看 PartGenie 的最新功能更新和版本发布信息
 ---
 
+<Update label="2026-12-18" tags={["MCP", "Integrations", "Sourcing", "BOM"]} description="PartGenie MCP—把 Claude、Cursor、Codex、ChatGPT 接到选型与项目">
+  <Frame>
+    <img
+      alt="PartGenie 与 MCP 标识，表示把 AI 助手接到硬件选型与采购"
+      src="/images/partgenie-mcp.png"
+    />
+  </Frame>
+
+  **PartGenie MCP** 已上线。把你正在用的助手接进来——**Claude**、**Claude Code**、**Codex**、**Cursor** 或 **ChatGPT**——选型、比库存和价格、查 BOM 风险、看开源硬件、追信号、要制造报价，都留在同一条对话里。
+
+  添加名为 **PartGenie** 的自定义连接器，粘贴 `https://api.partgenie.ai/mcp`，授权方式选 **OAuth**。Claude 里是 **Settings → Connectors**。之后可在 [app.partgenie.ai](https://app.partgenie.ai) → **Settings → Integrations** 管理。介绍与示例提示词：[partgenie.ai/connect](https://www.partgenie.ai/connect)。
+
+  一条对话可以走完整条链路：
+
+  - **发现与理解** — 找开源设计，再问某个器件怎么连接、电路如何协商
+  - **Remix 与同步** — 把公开项目 fork 到自己的工作区，或把本地 KiCad 改动作为一次 revision 同步（自动同步默认 **关闭**）
+  - **寻源与分析** — 对比 MPN、库存、MOQ 和价格阶梯；标出缺料号、短缺和临近 EOL 的行
+  - **报价、下单与付款** — 从已批准的 release 准备 PCBA 报价，核对正式报价，确认后再打开 Stripe 结账
+
+  登录时选择授权范围。分析消耗会员积分。Release、询价和下单各自需要单独确认。卡信息只在 **Stripe** 上填写。
+
+  指南：[集成](/zh-Hans/integrations) · [BOM 管理](/zh-Hans/bom-management) · [KiCad 插件](/zh-Hans/kicad-plugin)。
+</Update>
+
 <Update label="2026-12-08" tags={["KiCad", "Plugin", "Workspace", "Sourcing"]} description="KiCad 插件—一键将原理图与 PCB 同步到 Workspace">
   <Frame>
     <img
